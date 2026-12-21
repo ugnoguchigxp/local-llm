@@ -3,6 +3,15 @@
 `local-llm` は **OpenAI 互換 API サーバー** としてローカルモデルを提供するためのランタイムです。  
 コーディングエージェントの UI・コード編集・CLI 実行はこのリポジトリの責務ではなく、**呼び出し元クライアント**（Zed など）側で実装する前提です。
 
+## このMacのモデルを使う
+
+`local-model start` で、このログイン中だけ使えるローカル専用APIを起動します。
+OpenAI互換クライアントの接続先は `http://127.0.0.1:44600/v1` です。
+[APIを試す](http://127.0.0.1:44600/docs) · [モデル一覧](http://127.0.0.1:44600/v1/models) · [使い方と実行例](docs/on-demand-models.md)
+
+チャット・画像認識、文字起こし、Miyabiによる音声合成、Ruri 310Mによる埋め込み、OCRに対応します。
+モデルはリクエスト時に読み込みます。`local-model status` で状態を確認し、`local-model stop` で停止できます。
+
 ## 目的
 
 - API サーバー責務に集中
@@ -19,6 +28,8 @@ Muse CodeとGrok Buildを外部Agent Runtimeとして扱い、将来はxAI API�
 Command Code Provider API経由でDeepSeek V4.1 FlashをOpenAI互換APIとして公開する場合は、[`docs/providers/commandcode.md`](docs/providers/commandcode.md)を参照してください。この経路はdefault disabledで、Command CodeのProvider API権限があるプランを必要とします。
 
 ## 提供エンドポイント
+
+以下は汎用LLMサーバーのエンドポイントです。このMacでは別サービスの[Laya・Needle](docs/decision-models.md)を無効にしています。
 
 - `GET /health`
 - `GET /status`

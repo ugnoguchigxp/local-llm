@@ -36,6 +36,7 @@ node_modules/
 
 # Virtual Environment
 .venv/
+.venv-decisions/
 venv/
 ENV/
 env/
@@ -53,6 +54,7 @@ models/
 !models/manifests/
 !models/manifests/*.json
 /embedding/models/
+/models/decisions/
 *.bin
 *.pt
 *.pth

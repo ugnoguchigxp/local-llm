@@ -18,6 +18,7 @@ from core.daemon import DaemonBusyError, get_local_llm_daemon
 from core.provider_profiles import sanitize_for_profile
 from core.tool_calling import normalize_tool_name, parse_tool_call, sanitize_assistant_text
 from core.commandcode_provider import is_commandcode_model
+from core.decision_provider import is_decision_model
 
 router = APIRouter(tags=["responses"])
 
@@ -223,6 +224,11 @@ def _required_tool_missing_detail() -> dict[str, str]:
 async def create_response(payload: dict[str, Any]):
     requested_model_raw = payload.get("model")
     requested_model = str(requested_model_raw) if requested_model_raw else None
+    if is_decision_model(requested_model):
+        raise HTTPException(status_code=400, detail={
+            "code": "decision_responses_unsupported",
+            "message": "Use /v1/systemone, /v1/needle/completions or /v1/chat/completions for decision models.",
+        })
     if is_commandcode_model(requested_model):
         return await proxy_commandcode(
             "responses",

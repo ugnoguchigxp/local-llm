@@ -7,9 +7,9 @@ LAUNCH_AGENTS_DIR="${HOME}/Library/LaunchAgents"
 usage() {
   cat <<'USAGE'
 Usage:
-  ./scripts/launchd_autostart disable [llm|embedding|all]
-  ./scripts/launchd_autostart enable  [llm|embedding|all]
-  ./scripts/launchd_autostart status  [llm|embedding|all]
+  ./scripts/launchd_autostart disable [llm|embedding|laya|needle|decisions|all]
+  ./scripts/launchd_autostart enable  [llm|embedding|laya|needle|decisions|all]
+  ./scripts/launchd_autostart status  [llm|embedding|laya|needle|decisions|all]
 
 Examples:
   ./scripts/launchd_autostart disable all
@@ -22,6 +22,8 @@ label_for_service() {
   case "${1}" in
     llm) echo "com.localLlm.llm" ;;
     embedding) echo "com.localLlm.embedding" ;;
+    laya) echo "com.localLlm.laya" ;;
+    needle) echo "com.localLlm.needle" ;;
     *)
       echo "Unknown service: ${1}" >&2
       usage >&2
@@ -32,8 +34,9 @@ label_for_service() {
 
 services_for_target() {
   case "${1}" in
-    all) printf '%s\n' llm embedding ;;
-    llm|embedding) printf '%s\n' "${1}" ;;
+    all) printf '%s\n' llm embedding laya needle ;;
+    decisions) printf '%s\n' laya needle ;;
+    llm|embedding|laya|needle) printf '%s\n' "${1}" ;;
     *)
       echo "Unknown target: ${1}" >&2
       usage >&2

@@ -13,6 +13,8 @@ from api.routes.agents import router as agents_router
 from api.routes.chat import router as chat_router
 from api.routes.models import router as models_router
 from api.routes.responses import router as responses_router
+from api.routes.decisions import router as decisions_router
+from core.decision_provider import decision_status
 from core.daemon import get_local_llm_daemon
 from core.commandcode_provider import commandcode_status
 from shared.auth import auth_status
@@ -72,6 +74,7 @@ model_dependencies = [Depends(require_api_auth)]
 app.include_router(models_router, dependencies=model_dependencies)
 app.include_router(chat_router, dependencies=model_dependencies)
 app.include_router(responses_router, dependencies=model_dependencies)
+app.include_router(decisions_router, dependencies=model_dependencies)
 app.include_router(agents_router, dependencies=[Depends(require_api_auth)])
 
 
@@ -90,10 +93,11 @@ async def status() -> dict[str, object]:
             "models": "/v1/models",
             "chatCompletions": "/v1/chat/completions",
             "responses": "/v1/responses",
+            "decisions": "/v1/decisions/status",
             "agentRuntimes": "/v1/agents/runtimes",
             "agentModels": "/v1/agents/models",
         },
-        "providers": {"commandcode": commandcode_status()},
+        "providers": {"commandcode": commandcode_status(), "decisions": decision_status()},
         "agents": {"runtimes": await get_agent_service().list_runtimes()},
     }
 

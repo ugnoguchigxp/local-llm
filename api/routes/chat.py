@@ -29,6 +29,8 @@ from core.context_budget import ContextBudgetExceeded
 from core.daemon import DaemonBusyError, get_local_llm_daemon
 from core.tool_calling import normalize_tool_name, parse_tool_call, sanitize_assistant_text
 from core.commandcode_provider import is_commandcode_model
+from core.decision_provider import is_decision_model
+from api.routes.decisions import proxy_decisions
 
 router = APIRouter(tags=["chat"])
 
@@ -148,6 +150,8 @@ def _required_tool_missing_detail() -> dict[str, str]:
 
 @router.post("/v1/chat/completions", response_model=ChatCompletionResponse)
 async def chat_completions(request: ChatCompletionRequest):
+    if is_decision_model(request.model):
+        return await proxy_decisions("v1/chat/completions", request.model_dump(mode="json", exclude_none=True))
     if is_commandcode_model(request.model):
         payload = request.model_dump(mode="json", exclude_none=True)
         return await proxy_commandcode(

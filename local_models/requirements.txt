@@ -1,0 +1,10 @@
+av==19.0.2
+fastapi==0.136.1
+httpx==0.28.1
+mlx==0.31.2
+mlx-qwen3-asr[aligner,serve]==0.3.5
+mlx-vlm==0.6.3
+python-multipart==0.0.28
+transformers==5.8.0
+uvicorn==0.46.0
+websockets==16.1.1

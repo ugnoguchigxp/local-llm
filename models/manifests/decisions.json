@@ -1,0 +1,17 @@
+{
+  "laya": {
+    "repo": "convaiinnovations/laya",
+    "revision": "55cf4c4ebb4ebe31b2550e8bdf3bd21b99753851",
+    "allow_patterns": ["multilingual/**", "README.md"],
+    "directory": "laya",
+    "model_id": "laya-multilingual"
+  },
+  "needle3": {
+    "repo": "Cactus-Compute/needle3",
+    "revision": "27c0a9a5b3ca835e0b7dbeaccf555df03dac493d",
+    "allow_patterns": ["needle3.cact", "config.json", "README.md", "LICENSE", "python/cactus_needle-3.0.2-py3-none-macosx_11_0_arm64.whl"],
+    "directory": "needle3",
+    "engine_wheel": "python/cactus_needle-3.0.2-py3-none-macosx_11_0_arm64.whl",
+    "model_id": "needle-v3"
+  }
+}

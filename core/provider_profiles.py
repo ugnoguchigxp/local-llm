@@ -32,6 +32,8 @@ GENERIC_PROFILE = ProviderProfile(
 )
 
 PROFILES: tuple[ProviderProfile, ...] = (
+    ProviderProfile(name="laya", match_terms=("laya",), thinking_suppression="", default_top_p=1.0),
+    ProviderProfile(name="needle", match_terms=("needle",), thinking_suppression="", default_top_p=1.0),
     ProviderProfile(
         name="qwen",
         match_terms=("qwen", "ornith"),

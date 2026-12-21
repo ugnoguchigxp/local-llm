@@ -7,6 +7,7 @@ from api.schemas import ModelListResponse
 from core.commandcode_provider import COMMANDCODE_MODEL_ID, public_commandcode_models
 from core.local_inference import local_inference_enabled
 from core.model import get_model_manager
+from core.decision_provider import public_decision_models
 
 router = APIRouter(tags=["models"])
 
@@ -16,6 +17,7 @@ def list_models() -> ModelListResponse:
     data = []
     if local_inference_enabled():
         data.extend(get_model_manager().list_models())
+    data.extend(public_decision_models())
     if COMMANDCODE_MODEL_ID in public_commandcode_models():
         data.append(
             {

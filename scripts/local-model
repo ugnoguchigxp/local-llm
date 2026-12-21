@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_file="$(realpath "${BASH_SOURCE[0]}")"
+project_root="$(cd "$(dirname "$script_file")/.." && pwd)"
+app_root="${LOCAL_LLM_APP_ROOT:-$HOME/Library/Application Support/local-llm}"
+python_bin="$app_root/runtime/on-demand/venv/bin/python"
+
+if [[ ! -x "$python_bin" ]]; then
+  printf 'Run %s first.\n' "$project_root/scripts/install_local_models.sh" >&2
+  exit 1
+fi
+
+export PYTHONPATH="$project_root${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+export SPEECH_NO_UPDATE_CHECK=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false
+exec "$python_bin" -m local_models.cli "$@"

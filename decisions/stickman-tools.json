@@ -1,0 +1,21 @@
+[
+  {
+    "name": "move",
+    "description": "Move the stick figure left or right. 棒人間を左または右へ移動する。",
+    "parameters": {
+      "type": "object",
+      "properties": {"direction": {"type": "string", "enum": ["left", "right"], "description": "left = 左, right = 右"}},
+      "required": ["direction"]
+    }
+  },
+  {
+    "name": "jump",
+    "description": "Make the stick figure jump. 棒人間をジャンプさせる。",
+    "parameters": {"type": "object", "properties": {}}
+  },
+  {
+    "name": "stop",
+    "description": "Stop the stick figure. 棒人間を停止させる。",
+    "parameters": {"type": "object", "properties": {}}
+  }
+]
